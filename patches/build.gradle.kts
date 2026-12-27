@@ -12,6 +12,28 @@ patches {
     }
 }
 
+val patchListGeneratorClasspath: Configuration = configurations.create("patchListGeneratorClasspath")
+
 dependencies {
+    compileOnly(libs.gson)
+    patchListGeneratorClasspath(libs.gson)
     testImplementation("junit:junit:4.13.2")
+}
+
+tasks {
+    val patchesFile = jar.flatMap { it.archiveFile }
+    val patchesListOutput = rootProject.layout.projectDirectory.file("patches-list.json")
+
+    register<JavaExec>("generatePatchesList") {
+        description = "Generates patches-list.json from the compiled patch bundle."
+        dependsOn("buildAndroid")
+        classpath = sourceSets["main"].runtimeClasspath + patchListGeneratorClasspath
+        mainClass.set("dev.cliplink.util.PatchListGeneratorKt")
+        argumentProviders.add(CommandLineArgumentProvider {
+            listOf(
+                patchesFile.get().asFile.absolutePath,
+                patchesListOutput.asFile.absolutePath,
+            )
+        })
+    }
 }

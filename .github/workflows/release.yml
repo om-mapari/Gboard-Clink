@@ -35,7 +35,7 @@ jobs:
       - name: Check the Android SDK platform
         run: test -f "$ANDROID_HOME/platforms/android-35/android.jar"
       - name: Build and test the Morphe bundle
-        run: ./gradlew :patches:buildAndroid test --no-daemon
+        run: ./gradlew :patches:buildAndroid :patches:generatePatchesList test --no-daemon
       - name: Stage the Morphe bundle
         shell: bash
         run: |
@@ -47,6 +47,7 @@ jobs:
           fi
           mkdir -p dist
           cp "patches/build/libs/patches-$version.mpp" dist/
+          cp patches-list.json dist/
       - uses: actions/upload-artifact@v7
         with:
           name: morphe-patches
@@ -134,7 +135,8 @@ jobs:
              download_url: (.assets[] | select(.name == $patch) | .url),
              signature_download_url: "", version: $version}
           ' <<< "$release" > patches-bundle.json
-          git add patches-bundle.json
+          cp dist/morphe-patches/patches-list.json patches-list.json
+          git add patches-bundle.json patches-list.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
