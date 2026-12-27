@@ -1,3 +1,13 @@
+## [0.1.4](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.3...patches-v0.1.4) (2026-12-27)
+
+### 🐛 Bug Fixes
+
+* **Gboard:** Show a checkmark when **Use Clink** or **Sync Screenshots** is on, and refine the blue settings colors.
+
+### 🐛 修復
+
+* **Gboard:** 開啟 **Use Clink** 或 **Sync Screenshots** 時在開關上顯示勾號，並調整設定頁的藍色色調。
+
 ## [0.1.3](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.2...patches-v0.1.3) (2026-12-27)
 
 ### ✨ New Features

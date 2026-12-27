@@ -8,7 +8,6 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
@@ -25,7 +24,6 @@ import android.widget.TextView;
 public final class ClinkSettingsViews {
     private static final int MATCH = LinearLayout.LayoutParams.MATCH_PARENT;
     private static final int WRAP = LinearLayout.LayoutParams.WRAP_CONTENT;
-    private static final int[] CHECKED = {android.R.attr.state_checked};
 
     private ClinkSettingsViews() {}
 
@@ -144,30 +142,20 @@ public final class ClinkSettingsViews {
     }
 
     public static Toggle primaryToggle(Context context, ClinkPalette palette, String label, String description) {
-        return toggle(context, palette, 0, label, description, palette.highlight);
+        return toggle(context, palette, 0, label, description, true);
     }
 
     public static Toggle toggle(Context context, ClinkPalette palette, int icon, String label, String description) {
-        return toggle(context, palette, icon, label, description, palette.surface);
+        return toggle(context, palette, icon, label, description, false);
     }
 
     private static Toggle toggle(Context context, ClinkPalette palette, int icon, String label,
-            String description, int fill) {
-        LinearLayout row = card(context, palette, true, fill);
+            String description, boolean prominent) {
+        LinearLayout row = card(context, palette, true, prominent ? palette.highlight : palette.surface);
         addLeadingIcon(row, palette, icon);
         row.addView(labels(context, palette, label, description), new LinearLayout.LayoutParams(0, WRAP, 1f));
         Switch control = new Switch(context);
-        control.setThumbTintList(new ColorStateList(
-                new int[][]{CHECKED, {}}, new int[]{palette.dark ? palette.highlight : Color.WHITE, palette.border}));
-        GradientDrawable checkedTrack = shape(palette.accent, dp(context, 14), 0, 0);
-        checkedTrack.setSize(dp(context, 52), dp(context, 28));
-        GradientDrawable uncheckedTrack = shape(fill, dp(context, 14), dp(context, 2), palette.border);
-        uncheckedTrack.setSize(dp(context, 52), dp(context, 28));
-        StateListDrawable track = new StateListDrawable();
-        track.addState(CHECKED, checkedTrack);
-        track.addState(new int[0], uncheckedTrack);
-        control.setTrackDrawable(track);
-        control.setSwitchMinWidth(dp(context, 52));
+        ClinkSwitchStyle.apply(control, palette, prominent);
         control.setContentDescription(label);
         LinearLayout.LayoutParams controlLayout = new LinearLayout.LayoutParams(WRAP, WRAP);
         controlLayout.setMarginStart(dp(context, 14));
@@ -257,7 +245,7 @@ public final class ClinkSettingsViews {
         Context context = row.getContext();
         ImageView symbol = new ImageView(context);
         symbol.setImageResource(icon);
-        symbol.setImageTintList(ColorStateList.valueOf(palette.accent));
+        symbol.setImageTintList(ColorStateList.valueOf(palette.iconColor));
         symbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         int inset = dp(context, 10);
         symbol.setPadding(inset, inset, inset, inset);
