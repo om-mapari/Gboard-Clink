@@ -11,7 +11,7 @@
 <p align="center">
   <strong><a href="https://morphe.software/add-source?github=om-mapari/Gboard-Clink">Add to Morphe</a></strong>
   &nbsp;·&nbsp;
-  <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip">Download for Windows</a></strong>
+  <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.exe">Download for Windows</a></strong>
   &nbsp;·&nbsp;
   <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases">Releases</a></strong>
 </p>
@@ -39,7 +39,7 @@ flowchart TB
     subgraph Local["Your Local Network Only (No Cloud)"]
         direction LR
         Phone["Android (Gboard Clink)"]
-        PC["Windows (clink-gui.exe)"]
+        PC["Windows (Gboard-Clink-Windows-x64.exe)"]
 
         Phone -- "1. mDNS discovery (_clink._tcp.local.)" --> PC
         PC -- "2. QR pairing + HMAC-SHA256 proof" --> Phone
@@ -60,8 +60,8 @@ flowchart TB
 3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable the **Clink** patch, and install the patched app.
 
 ### 2. Windows
-1. Download **[Gboard-Clink-Windows-x64.zip](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip)** from the [latest release](https://github.com/om-mapari/Gboard-Clink/releases).
-2. Extract the ZIP and run `clink-gui.exe` (it lives in your Windows system tray).
+1. Download **[Gboard-Clink-Windows-x64.exe](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.exe)** from the [latest release](https://github.com/om-mapari/Gboard-Clink/releases).
+2. Run it directly (it lives in your Windows system tray; click **More info -> Run anyway** if SmartScreen prompts).
 
 ### 3. Pair your devices
 1. Make sure your phone and PC are on the **same network**.

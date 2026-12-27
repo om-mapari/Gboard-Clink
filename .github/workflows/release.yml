@@ -75,8 +75,8 @@ jobs:
           set -euo pipefail
           toolchain=+stable-x86_64-pc-windows-gnu
           cargo "$toolchain" test --locked --all-targets
-          cargo "$toolchain" build --locked --release --bins
-      - name: Package the Windows ZIP
+          cargo "$toolchain" build --locked --release --bin clink-gui
+      - name: Stage Windows executable
         shell: pwsh
         run: |
           $metadata = cargo metadata --locked --filter-platform x86_64-pc-windows-gnu --format-version 1 | ConvertFrom-Json
@@ -85,25 +85,11 @@ jobs:
           if ($env:RELEASE_TAG -and $env:RELEASE_TAG -ne "v$version") {
               throw 'The tag must match the version in clink-desktop/Cargo.toml.'
           }
-          $notices = New-Item -ItemType Directory -Path 'third-party-licenses'
-          foreach ($package in ($metadata.packages | Where-Object source -Like 'registry+*')) {
-              $crate = Split-Path -Parent $package.manifest_path
-              $licenseFiles = @(Get-ChildItem -LiteralPath $crate -File |
-                  Where-Object Name -Match '^(LICENSE|LICENCE|COPYRIGHT|COPYING|NOTICE)([._-]|$)')
-              if ($licenseFiles.Count -gt 0) {
-                  $destination = New-Item -ItemType Directory -Path (
-                      Join-Path $notices.FullName "$($package.name)-$($package.version)")
-                  $licenseFiles | Copy-Item -Destination $destination.FullName
-              }
-          }
-          $files = @('target/release/clink-gui.exe', 'target/release/clink-desktop.exe',
-              'README.md', 'LICENSE', $notices.FullName)
-          Compress-Archive -Path $files `
-              -DestinationPath 'Gboard-Clink-Windows-x64.zip'
+          Copy-Item -LiteralPath 'target/release/clink-gui.exe' -Destination 'Gboard-Clink-Windows-x64.exe'
       - uses: actions/upload-artifact@v7
         with:
           name: windows-x64
-          path: clink-desktop/Gboard-Clink-Windows-x64.zip
+          path: clink-desktop/Gboard-Clink-Windows-x64.exe
           if-no-files-found: error
 
   publish:
@@ -126,7 +112,7 @@ jobs:
         run: |
           tag="$RELEASE_TAG"
           patch="patches-${tag#v}.mpp"
-          windows=Gboard-Clink-Windows-x64.zip
+          windows=Gboard-Clink-Windows-x64.exe
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" \
               "dist/morphe-patches/$patch" "dist/windows-x64/$windows" \
