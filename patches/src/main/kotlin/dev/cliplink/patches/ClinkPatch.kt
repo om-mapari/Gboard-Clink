@@ -4,9 +4,9 @@ import app.morphe.patcher.patch.resourcePatch
 
 @Suppress("unused")
 val clipboardLinkPatch = resourcePatch(
-    name = "Clink",
-    description = "Link the clipboard of Gboard with a computer on the same network. " +
-        "Adds a ${Constants.SETTINGS_ENTRY_TITLE} entry to the Gboard settings.",
+    name = "Clink Clipboard Sync",
+    description = "Syncs your clipboard both ways between Gboard and the Clink desktop app over your local network. " +
+        "Works alongside Gboard Patches and Gboard Rambler Enhancements.",
     default = true,
 ) {
     compatibleWith(Constants.COMPATIBILITY_GBOARD)

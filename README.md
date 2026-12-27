@@ -57,7 +57,7 @@ flowchart TB
 ### 1. Android (Gboard)
 1. Install **Morphe Manager** on your phone.
 2. Tap **[Add to Morphe](https://morphe.software/add-source?github=om-mapari/Gboard-Clink)** to add this patch repository.
-3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable the **Clink** patch, and install the patched app.
+3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable **Clink Clipboard Sync**, and install the patched app.
 
 ### 2. Windows
 1. Download **[Gboard-Clink-Windows-x64.exe](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.exe)** from the [latest release](https://github.com/om-mapari/Gboard-Clink/releases).

@@ -1,3 +1,13 @@
+## [0.1.3](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.2...patches-v0.1.3) (2026-12-27)
+
+### ✨ New Features
+
+* **Gboard:** Rename the patch to **Clink Clipboard Sync** and clarify how it works with the Clink desktop app, Gboard Patches, and Gboard Rambler Enhancements.
+
+### ✨ 新功能
+
+* **Gboard:** 將補丁重新命名為 **Clink Clipboard Sync**，並補充它與 Clink 桌面應用程式、Gboard Patches 及 Gboard Rambler Enhancements 的搭配方式。
+
 ## [0.1.2](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.1...patches-v0.1.2) (2026-12-27)
 
 ### ✨ New Features
