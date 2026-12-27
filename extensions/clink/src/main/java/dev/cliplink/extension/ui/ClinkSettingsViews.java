@@ -8,6 +8,7 @@ import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
@@ -24,7 +25,7 @@ import android.widget.TextView;
 public final class ClinkSettingsViews {
     private static final int MATCH = LinearLayout.LayoutParams.MATCH_PARENT;
     private static final int WRAP = LinearLayout.LayoutParams.WRAP_CONTENT;
-    private static final int RIPPLE = 0x29176944;
+    private static final int[] CHECKED = {android.R.attr.state_checked};
 
     private ClinkSettingsViews() {}
 
@@ -75,11 +76,13 @@ public final class ClinkSettingsViews {
 
         LinearLayout header = new LinearLayout(activity);
         header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setMinimumHeight(dp(activity, 56));
+        header.setBackgroundColor(palette.header);
         header.setPaddingRelative(dp(activity, 12), 0, dp(activity, 18), 0);
-        View back = backButton(activity, palette.text, RIPPLE);
+        View back = backButton(activity, palette.text, palette.ripple);
         back.setOnClickListener(view -> activity.finish());
         header.addView(back, new LinearLayout.LayoutParams(dp(activity, 48), dp(activity, 48)));
-        TextView heading = text(activity, title, 21, palette.text, true);
+        TextView heading = text(activity, title, 22, palette.text, false);
         header.addView(heading, new LinearLayout.LayoutParams(0, WRAP, 1f));
         root.addView(header, new LinearLayout.LayoutParams(MATCH, WRAP));
 
@@ -87,10 +90,10 @@ public final class ClinkSettingsViews {
         scroll.setFillViewport(true);
         root.addView(scroll, new LinearLayout.LayoutParams(MATCH, 0, 1f));
         LinearLayout content = column(activity);
-        content.setPaddingRelative(dp(activity, 20), dp(activity, 6), dp(activity, 20), dp(activity, 28));
+        content.setPaddingRelative(dp(activity, 16), dp(activity, 6), dp(activity, 16), dp(activity, 28));
         scroll.addView(content, new ScrollView.LayoutParams(MATCH, WRAP));
         TextView summary = text(activity, description, 15, palette.secondary, false);
-        summary.setPadding(0, dp(activity, 8), 0, dp(activity, 16));
+        summary.setPaddingRelative(dp(activity, 8), dp(activity, 4), dp(activity, 8), dp(activity, 16));
         content.addView(summary);
         return new Page(root, content);
     }
@@ -118,7 +121,7 @@ public final class ClinkSettingsViews {
 
     public static TextView section(Context context, ClinkPalette palette, String name) {
         TextView title = text(context, name, 14, palette.accent, true);
-        title.setPaddingRelative(dp(context, 4), dp(context, 16), 0, dp(context, 6));
+        title.setPaddingRelative(dp(context, 14), dp(context, 20), 0, dp(context, 8));
         if (Build.VERSION.SDK_INT >= 28) {
             title.setAccessibilityHeading(true);
         }
@@ -140,13 +143,31 @@ public final class ClinkSettingsViews {
         }
     }
 
-    public static Toggle toggle(Context context, ClinkPalette palette, String label, String description) {
-        LinearLayout row = card(context, palette, true);
+    public static Toggle primaryToggle(Context context, ClinkPalette palette, String label, String description) {
+        return toggle(context, palette, 0, label, description, palette.highlight);
+    }
+
+    public static Toggle toggle(Context context, ClinkPalette palette, int icon, String label, String description) {
+        return toggle(context, palette, icon, label, description, palette.surface);
+    }
+
+    private static Toggle toggle(Context context, ClinkPalette palette, int icon, String label,
+            String description, int fill) {
+        LinearLayout row = card(context, palette, true, fill);
+        addLeadingIcon(row, palette, icon);
         row.addView(labels(context, palette, label, description), new LinearLayout.LayoutParams(0, WRAP, 1f));
         Switch control = new Switch(context);
         control.setThumbTintList(new ColorStateList(
-                new int[][]{{android.R.attr.state_checked}, {}}, new int[]{palette.accent, palette.secondary}));
-        control.setTrackTintList(ColorStateList.valueOf(palette.border));
+                new int[][]{CHECKED, {}}, new int[]{palette.dark ? palette.highlight : Color.WHITE, palette.border}));
+        GradientDrawable checkedTrack = shape(palette.accent, dp(context, 14), 0, 0);
+        checkedTrack.setSize(dp(context, 52), dp(context, 28));
+        GradientDrawable uncheckedTrack = shape(fill, dp(context, 14), dp(context, 2), palette.border);
+        uncheckedTrack.setSize(dp(context, 52), dp(context, 28));
+        StateListDrawable track = new StateListDrawable();
+        track.addState(CHECKED, checkedTrack);
+        track.addState(new int[0], uncheckedTrack);
+        control.setTrackDrawable(track);
+        control.setSwitchMinWidth(dp(context, 52));
         control.setContentDescription(label);
         LinearLayout.LayoutParams controlLayout = new LinearLayout.LayoutParams(WRAP, WRAP);
         controlLayout.setMarginStart(dp(context, 14));
@@ -191,7 +212,7 @@ public final class ClinkSettingsViews {
     }
 
     public static Status status(Context context, ClinkPalette palette) {
-        LinearLayout row = card(context, palette, false);
+        LinearLayout row = card(context, palette, false, palette.highlight);
         LinearLayout labels = column(context);
         TextView title = text(context, "", 16, palette.text, true);
         TextView detail = text(context, "", 14, palette.secondary, false);
@@ -200,8 +221,10 @@ public final class ClinkSettingsViews {
         labels.addView(detail);
         row.addView(labels, new LinearLayout.LayoutParams(0, WRAP, 1f));
         TextView action = trailing(context, palette, "");
-        action.setBackground(new RippleDrawable(ColorStateList.valueOf(RIPPLE), null,
-                shape(Color.WHITE, dp(context, 8), 0, 0)));
+        action.setTextColor(palette.text);
+        action.setPaddingRelative(dp(context, 13), 0, dp(context, 13), 0);
+        action.setBackground(new RippleDrawable(ColorStateList.valueOf(palette.ripple),
+                shape(palette.chip, dp(context, 24), 0, 0), null));
         row.addView(action);
         return new Status(row, palette, title, detail, action);
     }
@@ -218,21 +241,48 @@ public final class ClinkSettingsViews {
 
     private static LinearLayout informationRow(Context context, ClinkPalette palette, int icon,
             String title, String description, String trailing, boolean interactive) {
-        LinearLayout row = card(context, palette, interactive);
-        if (icon != 0) {
-            ImageView symbol = new ImageView(context);
-            symbol.setImageResource(icon);
-            symbol.setImageTintList(ColorStateList.valueOf(palette.accent));
-            symbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-            LinearLayout.LayoutParams iconLayout = new LinearLayout.LayoutParams(dp(context, 24), dp(context, 24));
-            iconLayout.setMarginEnd(dp(context, 14));
-            row.addView(symbol, iconLayout);
-        }
+        LinearLayout row = card(context, palette, interactive, palette.surface);
+        addLeadingIcon(row, palette, icon);
         row.addView(labels(context, palette, title, description), new LinearLayout.LayoutParams(0, WRAP, 1f));
         if (trailing != null) {
             row.addView(trailing(context, palette, trailing));
         }
         return row;
+    }
+
+    private static void addLeadingIcon(LinearLayout row, ClinkPalette palette, int icon) {
+        if (icon == 0) {
+            return;
+        }
+        Context context = row.getContext();
+        ImageView symbol = new ImageView(context);
+        symbol.setImageResource(icon);
+        symbol.setImageTintList(ColorStateList.valueOf(palette.accent));
+        symbol.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        int inset = dp(context, 10);
+        symbol.setPadding(inset, inset, inset, inset);
+        symbol.setBackground(shape(palette.iconBackground, dp(context, 21), 0, 0));
+        LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(dp(context, 42), dp(context, 42));
+        layout.setMarginEnd(dp(context, 14));
+        row.addView(symbol, layout);
+    }
+
+    public static View preferenceGroup(Context context, ClinkPalette palette, View first, View second) {
+        LinearLayout group = column(context);
+        group.setBackground(shape(palette.surface, dp(context, 24), 0, 0));
+        group.setClipToOutline(true);
+        View divider = new View(context);
+        divider.setBackgroundColor(palette.background);
+        group.addView(first, new LinearLayout.LayoutParams(MATCH, WRAP));
+        group.addView(divider, new LinearLayout.LayoutParams(MATCH, dp(context, 2)));
+        group.addView(second, new LinearLayout.LayoutParams(MATCH, WRAP));
+        for (View row : new View[]{first, second}) {
+            row.setBackground(row.isClickable()
+                    ? new RippleDrawable(ColorStateList.valueOf(palette.ripple),
+                            shape(palette.surface, 0, 0, 0), null)
+                    : null);
+        }
+        return group;
     }
 
     public static void setEnabled(View view, boolean enabled) {
@@ -260,17 +310,17 @@ public final class ClinkSettingsViews {
         return group;
     }
 
-    private static LinearLayout card(Context context, ClinkPalette palette, boolean interactive) {
+    private static LinearLayout card(Context context, ClinkPalette palette, boolean interactive, int fill) {
         LinearLayout row = new LinearLayout(context);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(dp(context, 60));
-        row.setPaddingRelative(dp(context, 14), dp(context, 9), dp(context, 14), dp(context, 9));
+        row.setMinimumHeight(dp(context, 64));
+        row.setPaddingRelative(dp(context, 18), dp(context, 14), dp(context, 18), dp(context, 14));
         LinearLayout.LayoutParams layout = new LinearLayout.LayoutParams(MATCH, WRAP);
-        layout.bottomMargin = dp(context, 7);
+        layout.bottomMargin = dp(context, 8);
         row.setLayoutParams(layout);
-        GradientDrawable base = shape(palette.surface, dp(context, 12), dp(context, 1), palette.border);
+        GradientDrawable base = shape(fill, dp(context, 24), 0, 0);
         row.setBackground(interactive
-                ? new RippleDrawable(ColorStateList.valueOf(RIPPLE), base, null)
+                ? new RippleDrawable(ColorStateList.valueOf(palette.ripple), base, null)
                 : base);
         return row;
     }
@@ -291,13 +341,13 @@ public final class ClinkSettingsViews {
         return layout;
     }
 
-    private static TextView text(Context context, String label, int size, int color, boolean bold) {
+    private static TextView text(Context context, String label, int size, int color, boolean emphasized) {
         TextView view = new TextView(context);
         view.setText(label);
         view.setTextSize(size);
         view.setTextColor(color);
-        if (bold) {
-            view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        if (emphasized) {
+            view.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         }
         return view;
     }

@@ -12,21 +12,31 @@ public final class ClinkPalette {
     final boolean dark;
     final int background;
     final int surface;
+    final int header;
+    final int highlight;
+    final int chip;
+    final int iconBackground;
     final int border;
     final int text;
     final int secondary;
     final int warning;
+    final int ripple;
     public final int accent;
 
     private ClinkPalette(boolean dark) {
         this.dark = dark;
-        background = dark ? 0xff151917 : 0xfff2f6f3;
-        surface = dark ? 0xff202822 : 0xffffffff;
-        border = dark ? 0xff405148 : 0xffcbd9d1;
-        text = dark ? 0xffedf5ef : 0xff172921;
-        secondary = dark ? 0xffbdcdc3 : 0xff475c51;
-        accent = dark ? 0xff8de2b5 : 0xff176944;
+        background = dark ? 0xff111318 : 0xfff9f9ff;
+        surface = dark ? 0xff1e222a : 0xffedf1f9;
+        header = dark ? 0xff191e27 : 0xfff0f4fc;
+        highlight = dark ? 0xff334565 : 0xffdce8ff;
+        chip = dark ? 0xff455b80 : 0xffc5d7f4;
+        iconBackground = dark ? 0xff284673 : 0xffd8e6ff;
+        border = dark ? 0xff858d9d : 0xff737d8f;
+        text = dark ? 0xffe6e9f2 : 0xff1a202b;
+        secondary = dark ? 0xffbec7d9 : 0xff49566a;
+        accent = dark ? 0xffadcaff : 0xff26599e;
         warning = dark ? 0xffffc795 : 0xff964212;
+        ripple = dark ? 0x29adcaff : 0x2426599e;
     }
 
     public static ClinkPalette from(Context context) {

@@ -83,7 +83,7 @@ public final class ClinkSettingsActivity extends Activity {
                 "Sync your phone clipboard with paired computers on the same network.");
         LinearLayout column = page.content;
 
-        masterSwitch = ClinkSettingsViews.toggle(
+        masterSwitch = ClinkSettingsViews.primaryToggle(
                 this,
                 palette,
                 "Use Clink",
@@ -96,7 +96,7 @@ public final class ClinkSettingsActivity extends Activity {
 
         syncOptionsTitle = ClinkSettingsViews.section(this, palette, "Sync options");
         column.addView(syncOptionsTitle);
-        imagesRow = ClinkSettingsViews.toggle(this, palette, "Sync Screenshots",
+        imagesRow = ClinkSettingsViews.toggle(this, palette, android.R.drawable.ic_menu_gallery, "Sync Screenshots",
                 "Syncs copied images and recent Gboard screenshots.");
         imagesRow.control.setOnCheckedChangeListener((button, checked) -> {
             if (!updating) {
@@ -111,12 +111,11 @@ public final class ClinkSettingsActivity extends Activity {
         scanRow = ClinkSettingsViews.action(this, palette, android.R.drawable.ic_menu_camera,
                 "Scan QR code", "Point your camera at the QR code shown on your computer.", null);
         scanRow.setOnClickListener(view -> onScanQrClicked());
-        column.addView(scanRow);
 
         pairRow = ClinkSettingsViews.action(this, palette, android.R.drawable.ic_menu_edit,
                 "Pair with pairing link", "Paste the pairing link from your computer.", null);
         pairRow.setOnClickListener(view -> showPairingLinkDialog());
-        column.addView(pairRow);
+        column.addView(ClinkSettingsViews.preferenceGroup(this, palette, scanRow, pairRow));
 
         pairedTitle = ClinkSettingsViews.section(this, palette, "Paired computers");
         column.addView(pairedTitle);
@@ -128,9 +127,9 @@ public final class ClinkSettingsActivity extends Activity {
         View author = ClinkSettingsViews.action(this, palette, android.R.drawable.ic_menu_myplaces,
                 "Author", "om-mapari", null);
         author.setOnClickListener(view -> openProjectRepository());
-        column.addView(author);
-        column.addView(ClinkSettingsViews.detail(this, palette, android.R.drawable.ic_menu_info_details,
-                "Patch Version", PATCH_VERSION));
+        View version = ClinkSettingsViews.detail(this, palette, android.R.drawable.ic_menu_info_details,
+                "Patch Version", PATCH_VERSION);
+        column.addView(ClinkSettingsViews.preferenceGroup(this, palette, author, version));
 
         setContentView(page.root);
     }
