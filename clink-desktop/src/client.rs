@@ -31,7 +31,7 @@ pub fn default_desktop_name() -> String {
         .unwrap_or_else(|| "Computer".to_owned())
 }
 
-fn display_name(name: &str) -> Option<String> {
+pub(crate) fn display_name(name: &str) -> Option<String> {
     let mut result = String::new();
     for ch in name.trim().chars().filter(|ch| !ch.is_control()) {
         if result.len() + ch.len_utf8() > MAX_NAME_BYTES {
@@ -81,7 +81,7 @@ pub struct Session {
 }
 
 impl Session {
-    #[cfg(windows)]
+    #[cfg(any(windows, target_os = "macos"))]
     pub(crate) fn into_stream(self) -> client::TlsStream<TcpStream> {
         self.stream
     }
@@ -269,26 +269,7 @@ pub async fn resolve_and_connect(
     .await
 }
 
-#[cfg(windows)]
-pub(crate) async fn resolve_and_connect_with_settings(
-    discovery: &dyn Discovery,
-    store: &Store,
-    identity: &Identity,
-    desktop_name: &str,
-    discovery_timeout: Duration,
-) -> Result<Session> {
-    resolve_connection(
-        discovery,
-        store,
-        identity,
-        desktop_name,
-        discovery_timeout,
-        true,
-    )
-    .await
-}
-
-async fn resolve_connection(
+pub(crate) async fn resolve_connection(
     discovery: &dyn Discovery,
     store: &Store,
     identity: &Identity,
