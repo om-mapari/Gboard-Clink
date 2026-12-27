@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. Regenerate it via \"./gradlew :patches:generatePatchesList\".",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "patches": [
     {
-      "name": "Clink",
-      "description": "Link the clipboard of Gboard with a computer on the same network. Adds a Gboard Clink Patches entry to the Gboard settings.",
+      "name": "Clink Clipboard Sync",
+      "description": "Syncs your clipboard both ways between Gboard and the Clink desktop app over your local network. Works alongside Gboard Patches and Gboard Rambler Enhancements.",
       "default": true,
       "category": null,
       "compatiblePackages": [
