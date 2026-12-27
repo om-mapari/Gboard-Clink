@@ -24,6 +24,12 @@
 - **Local & private:** Everything stays on your Wi-Fi or local network over an encrypted connection.
 - **Auto-reconnect & catch-up:** Syncs the latest copied item automatically when your phone rejoins the network.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/images/phone-settings.png" alt="Gboard Clink Patches settings screen" width="300" />
+</p>
+
 ## How It Works & Security
 
 Gboard Clink syncs directly between your phone and PC over your local Wi-Fi or LAN. No cloud servers, accounts, or internet relays are used.
@@ -45,12 +51,6 @@ flowchart TB
 - **Verified QR pairing:** Scanning the expiring QR code exchanges an **HMAC-SHA256** proof bound to both devices' **ECDSA P-256** certificates.
 - **Mutual TLS 1.3 with pinning:** All clipboard text and images travel over **TLS 1.3** (`rustls` on Windows, Android `TLSv1.3`). Both devices pin each other's **SHA-256** certificate fingerprint and reject any unknown peer or TLS 1.2 fallback.
 - **Sensitive clip protection:** Android skips clips marked `IS_SENSITIVE` (such as passwords and OTPs). Windows skips private/cloud-excluded clipboard items and flags synced clips with `CanUploadToCloudClipboard = 0` so Windows does not upload them to Microsoft cloud clipboard.
-
-## Screenshots
-
-<p align="center">
-  <img src="docs/images/phone-settings.png" alt="Gboard Clink Patches settings screen" width="300" />
-</p>
 
 ## Installation
 
