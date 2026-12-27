@@ -1,7 +1,8 @@
 {
-  "created_at": "2026-12-27T21:03:18Z",
-  "description": "**Full Changelog**: https://github.com/om-mapari/Gboard-Clink/commits/v0.1.0",
-  "download_url": "https://github.com/om-mapari/Gboard-Clink/releases/download/v0.1.0/patches-0.1.0.mpp",
+  "created_at": "2026-12-27T22:22:11Z",
+  "description": "### 🐛 Bug Fixes\n\n* **Gboard:** Fix a crash when opening **Gboard Clink Patches** settings on Android 16.\n\n### 🐛 修復\n\n* **Gboard:** 修復在 Android 16 上開啟 **Gboard Clink Patches** 設定時閃退的問題。",
+  "download_url": "https://github.com/om-mapari/Gboard-Clink/releases/download/patches-v0.1.1/patches-0.1.1.mpp",
+  "page_url": "https://github.com/om-mapari/Gboard-Clink/releases/tag/patches-v0.1.1",
   "signature_download_url": "",
-  "version": "0.1.0"
+  "version": "0.1.1"
 }
