@@ -24,6 +24,28 @@
 - **Local & private:** Everything stays on your Wi-Fi or local network over an encrypted connection.
 - **Auto-reconnect & catch-up:** Syncs the latest copied item automatically when your phone rejoins the network.
 
+## How It Works & Security
+
+Gboard Clink syncs directly between your phone and PC over your local Wi-Fi or LAN. No cloud servers, accounts, or internet relays are used.
+
+```mermaid
+flowchart TB
+    subgraph Local["Your Local Network Only (No Cloud)"]
+        direction LR
+        Phone["Android (Gboard Clink)"]
+        PC["Windows (clink-gui.exe)"]
+
+        Phone -- "1. mDNS discovery (_clink._tcp.local.)" --> PC
+        PC -- "2. QR pairing + HMAC-SHA256 proof" --> Phone
+        Phone <-- "3. Mutual TLS 1.3 (Pinned SHA-256 Certs)" --> PC
+    end
+```
+
+- **Local discovery (mDNS):** Your phone advertises `_clink._tcp.local.` via Android NSD, and Windows discovers it with mDNS (with a local `/24` subnet fallback).
+- **Verified QR pairing:** Scanning the expiring QR code exchanges an **HMAC-SHA256** proof bound to both devices' **ECDSA P-256** certificates.
+- **Mutual TLS 1.3 with pinning:** All clipboard text and images travel over **TLS 1.3** (`rustls` on Windows, Android `TLSv1.3`). Both devices pin each other's **SHA-256** certificate fingerprint and reject any unknown peer or TLS 1.2 fallback.
+- **Sensitive clip protection:** Android skips clips marked `IS_SENSITIVE` (such as passwords and OTPs). Windows skips private/cloud-excluded clipboard items and flags synced clips with `CanUploadToCloudClipboard = 0` so Windows does not upload them to Microsoft cloud clipboard.
+
 ## Screenshots
 
 <p align="center">
