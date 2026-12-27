@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. Regenerate it via \"./gradlew :patches:generatePatchesList\".",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "patches": [
     {
       "name": "Clink",
