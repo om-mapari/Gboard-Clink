@@ -1,46 +1,45 @@
 # Gboard Clink
 
-Gboard Clink syncs clipboard text and screenshots between Gboard on Android and a Windows PC on the same network. Pair the two devices with a QR code from the Windows tray app.
+Sync clipboard text and screenshots between Gboard on Android and your Windows PC over your local network — fast, private, and with no cloud servers.
 
-[Add to Morphe](https://morphe.software/add-source?github=om-mapari/Gboard-Clink) · [Download for Windows](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip) · [Release notes](https://github.com/om-mapari/Gboard-Clink/releases)
+[![Add to Morphe](https://img.shields.io/badge/Morphe-Add%20Patch%20Source-1A73E8?style=for-the-badge)](https://morphe.software/add-source?github=om-mapari/Gboard-Clink)
+[![Download for Windows](https://img.shields.io/badge/Windows-Download%20x64%20ZIP-0078D4?style=for-the-badge)](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip)
+[![Latest Release](https://img.shields.io/github/v/release/om-mapari/Gboard-Clink?style=for-the-badge)](https://github.com/om-mapari/Gboard-Clink/releases)
 
-## Project layout
+## Features
 
-| Component | Source | Build output |
-| --- | --- | --- |
-| Gboard Clink Patches | [`patches/`](patches/) and [`extensions/clink/`](extensions/clink/) | Morphe `.mpp` bundle |
-| Clink for Windows | [`clink-desktop/`](clink-desktop/) | `clink-gui.exe` tray app |
+- **Two-way clipboard sync** — Copy text on your phone or PC and paste it on the other in seconds.
+- **Screenshot & image sync** — Automatically syncs copied images and recent Gboard screenshots.
+- **Easy QR pairing** — Link your phone and PC in one scan, with optional pairing link fallback.
+- **Local & private** — Everything stays on your Wi-Fi / local network over an encrypted connection.
+- **Auto-reconnect & catch-up** — Syncs the latest copied item automatically when your phone rejoins the network.
 
-See the [architecture guide](docs/architecture.md) for source entry points, tests, and the release workflow.
+## Screenshots
 
-## Build the Android patch
+<p align="center">
+  <img src="docs/images/phone-settings.png" alt="Gboard Clink Patches settings screen" width="300" />
+</p>
 
-Set up JDK 21 and Android SDK Platform 35.
+## Installation
 
-Run this command from the repository root on Windows. On Linux or macOS, use `./gradlew` in place of `./gradlew.bat`.
+### 1. Android (Gboard)
+1. Install **Morphe Manager** on your phone.
+2. Tap **[Add to Morphe](https://morphe.software/add-source?github=om-mapari/Gboard-Clink)** to add this patch repository.
+3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable the **Clink** patch, and install the patched app.
 
-```powershell
-.\gradlew.bat :patches:buildAndroid test
-```
+### 2. Windows
+1. Download **[Gboard-Clink-Windows-x64.zip](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip)** from the [latest release](https://github.com/om-mapari/Gboard-Clink/releases).
+2. Extract the ZIP and run `clink-gui.exe` (it lives in your Windows system tray).
 
-The bundle is in `patches/build/libs/`. Apply it with Morphe to the supported Gboard version `18.8.3.1022711984-release-arm64-v8a`. See the [declared compatibility](patches/src/main/kotlin/dev/cliplink/patches/Constants.kt).
+### 3. Pair your devices
+1. Make sure your phone and PC are on the **same network**.
+2. Right-click or click the **Clink** tray icon on Windows and select **Pair phone**.
+3. On your phone, open **Gboard Settings → Gboard Clink Patches**, turn on **Use Clink**, and tap **Scan QR code**.
+4. Confirm pairing on your phone — clipboard sync starts automatically.
 
-## Build the Windows app
+## Contributing & License
 
-Set up Rust for `x86_64-pc-windows-gnu` and a 64-bit MinGW toolchain with `windres` on `PATH`. Run this command from the repository root.
+Looking to build from source or inspect the project structure? See the [Architecture & Development Guide](docs/architecture.md).
 
-```powershell
-cargo +stable-x86_64-pc-windows-gnu build --manifest-path clink-desktop/Cargo.toml --release --locked --bins
-```
-
-Run `clink-desktop/target/release/clink-gui.exe`. See the [Windows README](clink-desktop/README.md) for tray and console usage.
-
-## Pair your devices
-
-1. On Windows, open the Clink tray menu and choose **Pair phone**.
-2. On Android, open Gboard settings, then **Gboard Clink Patches**. Turn on **Use Clink** and scan the Windows QR code.
-3. Confirm pairing on the phone. Copy text to test sync, or use **Sync Screenshots** to sync images.
-
-## Licenses
-
-The [Android patches and extension](LICENSE) use GPL-3.0. The [Windows companion](clink-desktop/LICENSE) uses MIT.
+- Android patches and extension: [GPL-3.0](LICENSE)
+- Windows companion: [MIT](clink-desktop/LICENSE)
