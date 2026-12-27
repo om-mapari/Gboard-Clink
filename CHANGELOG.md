@@ -1,3 +1,13 @@
+## [0.1.2](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.1...patches-v0.1.2) (2026-12-27)
+
+### ✨ New Features
+
+* **Gboard:** Restore the Material-style **Gboard Clink Patches** settings with blue accents, grouped rows, and rounded switches.
+
+### ✨ 新功能
+
+* **Gboard:** 恢復 **Gboard Clink Patches** 設定頁的 Material 風格，採用藍色色調、分組項目與圓角開關。
+
 ## [0.1.1](https://github.com/om-mapari/Gboard-Clink/compare/v0.1.0...patches-v0.1.1) (2026-12-27)
 
 ### 🐛 Bug Fixes
