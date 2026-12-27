@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. Regenerate it via \"./gradlew :patches:generatePatchesList\".",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "patches": [
     {
       "name": "Clink Clipboard Sync",
