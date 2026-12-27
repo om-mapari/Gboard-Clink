@@ -1,0 +1,27 @@
+#![cfg_attr(windows, windows_subsystem = "windows")]
+
+#[cfg(windows)]
+fn main() -> std::process::ExitCode {
+    use windows::core::w;
+    use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
+
+    if clink_desktop::windows_ui::run().is_ok() {
+        return std::process::ExitCode::SUCCESS;
+    }
+    // SAFETY: The strings are static and NUL-terminated, and there is no owner window.
+    unsafe {
+        MessageBoxW(
+            None,
+            w!("Clink could not open."),
+            w!("Clink"),
+            MB_OK | MB_ICONERROR,
+        );
+    }
+    std::process::ExitCode::FAILURE
+}
+
+#[cfg(not(windows))]
+fn main() -> std::process::ExitCode {
+    eprintln!("This Clink window is available on Windows.");
+    std::process::ExitCode::FAILURE
+}
