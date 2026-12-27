@@ -44,7 +44,7 @@ public final class ClinkSettingsActivity extends Activity {
     public static final String ACTION_OPEN_SETTINGS = "dev.cliplink.action.SETTINGS";
 
     private static final String SETTINGS_TITLE = "Gboard Clink Patches";
-    private static final String PATCH_VERSION = "0.1.0"; // Keep in sync with gradle.properties.
+    private static final String PATCH_VERSION = "0.1.1"; // Keep in sync with gradle.properties.
     private static final String PROJECT_REPOSITORY = "https://github.com/om-mapari/Gboard-Clink";
 
     private static final int REQUEST_PERMISSIONS = 70;
@@ -148,6 +148,7 @@ public final class ClinkSettingsActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
+        // Android needs the decor created by setContentView before styling the system bars.
         ClinkSettingsViews.configureSystemBars(this, palette);
         ClinkService.addListener(refresh);
         if (ClinkPrefs.isEnabled(this)

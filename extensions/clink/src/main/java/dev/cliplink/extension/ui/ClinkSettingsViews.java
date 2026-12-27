@@ -36,7 +36,6 @@ public final class ClinkSettingsViews {
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false);
         }
-        configureSystemBars(activity, palette);
     }
 
     public static void configureSystemBars(Activity activity, ClinkPalette palette) {
