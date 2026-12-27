@@ -1,8 +1,20 @@
-# Gboard Clink
+<p align="center">
+  <img src="docs/images/logo.png" alt="Gboard Clink logo" width="96" />
+</p>
 
-Sync clipboard text and screenshots between Gboard on Android and your Windows PC over your local network. Fast, private, and no cloud servers required.
+<h1 align="center">Gboard Clink</h1>
 
-**[Add to Morphe](https://morphe.software/add-source?github=om-mapari/Gboard-Clink)** · **[Download for Windows](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip)** · **[Releases](https://github.com/om-mapari/Gboard-Clink/releases)**
+<p align="center">
+  Sync clipboard text and screenshots between Gboard on Android and your Windows PC over your local network. Fast, private, and no cloud servers required.
+</p>
+
+<p align="center">
+  <strong><a href="https://morphe.software/add-source?github=om-mapari/Gboard-Clink">Add to Morphe</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.zip">Download for Windows</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases">Releases</a></strong>
+</p>
 
 ## Features
 
