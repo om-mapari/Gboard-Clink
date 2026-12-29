@@ -16,11 +16,13 @@ pub mod store;
 pub mod transport;
 pub mod util;
 
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 mod image_sync;
-#[cfg(windows)]
+#[cfg(target_os = "macos")]
+mod macos;
+#[cfg(any(windows, target_os = "macos"))]
 pub mod sync;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "macos"))]
 mod text_sync;
 #[cfg(windows)]
 mod windows_clipboard;

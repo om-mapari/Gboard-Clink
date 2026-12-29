@@ -20,7 +20,13 @@ fn main() -> std::process::ExitCode {
     std::process::ExitCode::FAILURE
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+fn main() -> std::process::ExitCode {
+    eprintln!("Open Gboard Clink.app on macOS.");
+    std::process::ExitCode::FAILURE
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 fn main() -> std::process::ExitCode {
     eprintln!("Run gboard-clink.exe to open Gboard Clink on Windows.");
     std::process::ExitCode::FAILURE

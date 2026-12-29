@@ -42,14 +42,14 @@ async fn run(args: Vec<String>) -> Result<(), clink_desktop::Error> {
     let rest = args.get(1..).unwrap_or(&[]);
     match command {
         "qr" => {
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             let _active = clink_desktop::sync::lock_operation()?;
             let identity = Identity::load_or_create(&default_identity_dir()?)?;
             let payload = QrPayload::new(identity.device_id(), &parse_name(rest), now_unix())?;
             print_qr(&payload)
         }
         "pair" => {
-            #[cfg(windows)]
+            #[cfg(any(windows, target_os = "macos"))]
             let _active = clink_desktop::sync::lock_operation()?;
             let name = parse_name(rest);
             let identity = Identity::load_or_create(&default_identity_dir()?)?;

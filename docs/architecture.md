@@ -22,6 +22,14 @@ The Cargo project is in [`clink-desktop/`](../clink-desktop/). The `gboard-clink
 | Discovery, QR pairing, and connection setup | [`discovery.rs`](../clink-desktop/src/discovery.rs), [`pairing.rs`](../clink-desktop/src/pairing.rs), and [`client.rs`](../clink-desktop/src/client.rs) |
 | Transport and saved pairing | [`transport.rs`](../clink-desktop/src/transport.rs), [`proto.rs`](../clink-desktop/src/proto.rs), and [`store.rs`](../clink-desktop/src/store.rs) |
 
+## macOS beta
+
+The Apple Silicon beta uses a Swift AppKit menu bar app in [`clink-desktop/macos/`](../clink-desktop/macos/). [`src/macos.rs`](../clink-desktop/src/macos.rs) connects the menu and native pasteboard to the same pairing and sync code used on Windows. The beta syncs text and images in both directions and uses the existing Android patch.
+
+The [macOS beta workflow](../.github/workflows/macos-beta.yml) runs the Rust tests and packaged app smoke test on an Intel runner. It cross-compiles the Apple Silicon app, checks its architecture and signature, and uploads `Gboard-Clink-macOS-arm64.zip` as a workflow artifact. The build targets macOS 13 or later and uses an ad hoc signature for testing.
+
+On an Apple Silicon Mac with Xcode command-line tools, stable Rust, and Python 3, run `bash macos/build.sh` from `clink-desktop/`. Extract the ZIP from `target/macos-beta/arm64/` and open the app. From its clipboard icon in the menu bar, choose **Pair Phone** and scan the code from Gboard Clink on an Android phone on the same Wi-Fi. Allow local network access if macOS asks. Copy text and images in both directions, then disconnect and reconnect Wi-Fi to check that sync resumes.
+
 ## Testing and releases
 
 Run `./gradlew :patches:buildAndroid test` from the repository root to build and test the patch. Use `./gradlew.bat` on Windows.
