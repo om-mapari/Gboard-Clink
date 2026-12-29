@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-27T22:59:30Z",
-  "description": "### 🐛 Bug Fixes\n\n* **Gboard:** Show a checkmark when **Use Clink** or **Sync Screenshots** is on, and refine the blue settings colors.\n\n### 🐛 修復\n\n* **Gboard:** 開啟 **Use Clink** 或 **Sync Screenshots** 時在開關上顯示勾號，並調整設定頁的藍色色調。",
-  "download_url": "https://github.com/om-mapari/Gboard-Clink/releases/download/patches-v0.1.4/patches-0.1.4.mpp",
-  "page_url": "https://github.com/om-mapari/Gboard-Clink/releases/tag/patches-v0.1.4",
+  "created_at": "2026-12-29T12:22:51Z",
+  "description": "### ✨ New Features\n\n* **Gboard:** Add a **Get Gboard Clink** row for Windows and macOS downloads. Tap **Patch version** to open the GitHub repository.\n\n### ✨ 新功能\n\n* **Gboard:** 新增 **Get Gboard Clink** 項目，提供 Windows 與 macOS 版本下載。點選 **Patch version** 可開啟 GitHub 專案儲存庫。",
+  "download_url": "https://github.com/om-mapari/Gboard-Clink/releases/download/patches-v0.1.5/patches-0.1.5.mpp",
+  "page_url": "https://github.com/om-mapari/Gboard-Clink/releases/tag/patches-v0.1.5",
   "signature_download_url": "",
-  "version": "0.1.4"
+  "version": "0.1.5"
 }
