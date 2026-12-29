@@ -29,6 +29,6 @@
         <string>_clink._tcp</string>
     </array>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Gboard Clink finds your paired Android phone on your local network to sync copied text.</string>
+    <string>Gboard Clink finds your paired Android phone on your local network to sync copied text and images.</string>
 </dict>
 </plist>
