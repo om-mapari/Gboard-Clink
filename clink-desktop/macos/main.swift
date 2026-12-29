@@ -5,7 +5,7 @@ application.setActivationPolicy(.accessory)
 if CommandLine.arguments.dropFirst().first == "--self-test" {
     do {
         try runSelfTest()
-        print("macOS menu, pairing QR, and private pasteboard checks passed.")
+        print("macOS menu, pairing QR, private pasteboard, and image checks passed.")
         exit(EXIT_SUCCESS)
     } catch {
         fputs("macOS self-test failed: \(error.localizedDescription)\n", stderr)
