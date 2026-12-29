@@ -76,15 +76,47 @@ final class CoreOperation {
                 task.isCancelled ? Clipboard.WriteResult.changed :
                     task.clipboard.writeText(text, expected: expected)
             }
-            switch result {
-            case .written(let updated):
-                sequence.pointee = updated
-                return 0
-            case .changed:
-                return 1
-            case .failed:
-                return -1
+            return report(result, to: sequence)
+        },
+        read_image: { context, output, capacity in
+            let task = CoreOperation.operation(context)
+            let copied = DispatchQueue.main.sync {
+                task.isCancelled ? nil : task.clipboard.readImage()
             }
+            // Encode on this worker thread so a large screenshot does not block the menu.
+            guard let copied, let png = ClipboardImage.png(from: copied, limit: capacity) else {
+                return 0
+            }
+            png.copyBytes(to: output, count: png.count)
+            return png.count
+        },
+        write_image: { context, bytes, length, mime, width, height, expected, sequence in
+            let task = CoreOperation.operation(context)
+            guard let formats = ClipboardImage.formats(
+                for: Data(bytes: bytes, count: length), mime: String(cString: mime),
+                width: Int(width), height: Int(height)
+            ) else {
+                return -2
+            }
+            let result = DispatchQueue.main.sync {
+                task.isCancelled ? Clipboard.WriteResult.changed :
+                    task.clipboard.writeImage(formats, expected: expected)
+            }
+            return report(result, to: sequence)
         }
     )
+
+    private static func report(
+        _ result: Clipboard.WriteResult, to sequence: UnsafeMutablePointer<UInt32>
+    ) -> Int32 {
+        switch result {
+        case .written(let updated):
+            sequence.pointee = updated
+            return 0
+        case .changed:
+            return 1
+        case .failed:
+            return -1
+        }
+    }
 }

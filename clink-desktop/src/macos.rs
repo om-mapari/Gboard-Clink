@@ -1,13 +1,18 @@
 //! C interface for the native macOS menu bar app. AppKit owns clipboard access.
 
-use std::{ffi::CStr, io, os::raw::c_char, time::Duration};
+use std::{
+    ffi::{CStr, CString},
+    io,
+    os::raw::c_char,
+    time::Duration,
+};
 
 use crate::client::{display_name, wait_for_pairing};
 use crate::discovery::MdnsDiscovery;
 use crate::identity::{default_identity_dir, Identity};
 use crate::image_sync::ImageData;
 use crate::pairing::QrPayload;
-use crate::proto::MAX_TEXT_BYTES;
+use crate::proto::{MAX_IMAGE_BYTES, MAX_TEXT_BYTES};
 use crate::store::Store;
 use crate::sync::{self, Clipboard, Status};
 use crate::util::now_unix;
@@ -21,6 +26,9 @@ pub struct Callbacks {
     sequence: extern "C" fn(usize) -> u32,
     read_text: extern "C" fn(usize, *mut u8, usize) -> usize,
     write_text: extern "C" fn(usize, *const u8, usize, u32, *mut u32) -> i32,
+    read_image: extern "C" fn(usize, *mut u8, usize) -> usize,
+    write_image:
+        extern "C" fn(usize, *const u8, usize, *const c_char, u32, u32, u32, *mut u32) -> i32,
 }
 
 #[repr(u32)]
@@ -44,10 +52,6 @@ struct MacClipboard<'a> {
 }
 
 impl Clipboard for MacClipboard<'_> {
-    fn supports_images(&self) -> bool {
-        false
-    }
-
     fn sequence(&self) -> u32 {
         (self.callbacks.sequence)(self.context)
     }
@@ -67,25 +71,47 @@ impl Clipboard for MacClipboard<'_> {
 
     fn write_text(&mut self, text: &str, expected: u32) -> io::Result<u32> {
         let mut sequence = expected;
-        match (self.callbacks.write_text)(
+        let result = (self.callbacks.write_text)(
             self.context,
             text.as_ptr(),
             text.len(),
             expected,
             &mut sequence,
-        ) {
-            0 => Ok(sequence),
-            1 => Err(io::ErrorKind::Interrupted.into()),
-            _ => Err(io::Error::other("could not write to the pasteboard")),
-        }
+        );
+        write_result(result, sequence)
     }
 
     fn read_image(&mut self) -> io::Result<Option<Vec<u8>>> {
-        Ok(None)
+        let mut bytes = vec![0; MAX_IMAGE_BYTES as usize];
+        let length = (self.callbacks.read_image)(self.context, bytes.as_mut_ptr(), bytes.len());
+        bytes.truncate(length);
+        bytes.shrink_to_fit();
+        Ok((!bytes.is_empty()).then_some(bytes))
     }
 
-    fn write_image(&mut self, _: &ImageData, _: u32) -> io::Result<u32> {
-        Err(io::ErrorKind::Unsupported.into())
+    fn write_image(&mut self, image: &ImageData, expected: u32) -> io::Result<u32> {
+        let mime = CString::new(image.mime.as_str())?;
+        let mut sequence = expected;
+        let result = (self.callbacks.write_image)(
+            self.context,
+            image.bytes.as_ptr(),
+            image.bytes.len(),
+            mime.as_ptr(),
+            image.width,
+            image.height,
+            expected,
+            &mut sequence,
+        );
+        write_result(result, sequence)
+    }
+}
+
+fn write_result(result: i32, sequence: u32) -> io::Result<u32> {
+    match result {
+        0 => Ok(sequence),
+        1 => Err(io::ErrorKind::Interrupted.into()),
+        -2 => Err(io::ErrorKind::InvalidData.into()),
+        _ => Err(io::Error::other("could not write to the pasteboard")),
     }
 }
 
@@ -185,4 +211,92 @@ async fn operate(pair: bool, name: &str, context: usize, callbacks: &Callbacks) 
         emit(callbacks, context, event, message);
     })
     .await
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const PNG: &[u8] = b"\x89PNG fixture";
+
+    extern "C" fn cancelled(_: usize) -> bool {
+        false
+    }
+    extern "C" fn event(_: usize, _: Event, _: *const u8, _: usize) {}
+    extern "C" fn sequence(_: usize) -> u32 {
+        7
+    }
+    extern "C" fn read_text(_: usize, _: *mut u8, _: usize) -> usize {
+        0
+    }
+    extern "C" fn write_text(_: usize, _: *const u8, _: usize, _: u32, _: *mut u32) -> i32 {
+        -1
+    }
+    // The context selects the result in these two callbacks.
+    extern "C" fn read_image(context: usize, output: *mut u8, capacity: usize) -> usize {
+        assert_eq!(capacity as u64, MAX_IMAGE_BYTES);
+        if context == 0 {
+            return 0;
+        }
+        // SAFETY: The output has room for `capacity` bytes.
+        unsafe { output.copy_from_nonoverlapping(PNG.as_ptr(), PNG.len()) };
+        PNG.len()
+    }
+    extern "C" fn write_image(
+        context: usize,
+        bytes: *const u8,
+        length: usize,
+        mime: *const c_char,
+        width: u32,
+        height: u32,
+        expected: u32,
+        sequence: *mut u32,
+    ) -> i32 {
+        // SAFETY: The bridge passes valid pointers for the length of this call.
+        unsafe {
+            assert_eq!(std::slice::from_raw_parts(bytes, length), PNG);
+            assert_eq!(CStr::from_ptr(mime).to_str(), Ok("image/png"));
+            assert_eq!((width, height, expected), (3, 2, 7));
+            *sequence = 9;
+        }
+        context as i32 - 2
+    }
+
+    #[test]
+    fn images_cross_the_bridge_in_both_directions() {
+        let callbacks = Callbacks {
+            cancelled,
+            event,
+            sequence,
+            read_text,
+            write_text,
+            read_image,
+            write_image,
+        };
+        let clipboard = |context| MacClipboard {
+            callbacks: &callbacks,
+            context,
+            buffer: Vec::new(),
+        };
+        assert!(clipboard(0).supports_images());
+        assert_eq!(clipboard(0).read_image().unwrap(), None);
+        assert_eq!(clipboard(1).read_image().unwrap().as_deref(), Some(PNG));
+
+        let image = ImageData {
+            bytes: PNG.to_vec(),
+            mime: "image/png".into(),
+            width: 3,
+            height: 2,
+        };
+        assert_eq!(clipboard(2).write_image(&image, 7).unwrap(), 9);
+        let error = |context| {
+            clipboard(context)
+                .write_image(&image, 7)
+                .unwrap_err()
+                .kind()
+        };
+        assert_eq!(error(3), io::ErrorKind::Interrupted);
+        assert_eq!(error(0), io::ErrorKind::InvalidData);
+        assert_eq!(error(1), io::ErrorKind::Other);
+    }
 }

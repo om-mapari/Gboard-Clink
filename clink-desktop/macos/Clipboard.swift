@@ -29,9 +29,32 @@ struct Clipboard {
         guard !text.isEmpty, !text.utf8.contains(0) else { return .failed }
 
         let item = NSPasteboardItem()
-        guard item.setString(text, forType: .string),
-              item.setData(Data(), forType: Self.generated) else { return .failed }
+        guard item.setString(text, forType: .string) else { return .failed }
+        return write(item, expected: expected)
+    }
 
+    /// Returns the copied image as the source app provided it. Text wins when an app offers both,
+    /// so spreadsheet cells and Finder files keep syncing as text instead of as a picture.
+    func readImage() -> Data? {
+        let types = pasteboard.types ?? []
+        guard !types.contains(.string), !types.contains(.fileURL),
+              !types.contains(where: Self.ignoredTypes.contains) else {
+            return nil
+        }
+        return pasteboard.data(forType: .png) ?? pasteboard.data(forType: .tiff)
+    }
+
+    func writeImage(_ formats: [ClipboardImage.Format], expected: UInt32) -> WriteResult {
+        let item = NSPasteboardItem()
+        for format in formats {
+            let type = NSPasteboard.PasteboardType(format.type.identifier)
+            guard item.setData(format.data, forType: type) else { return .failed }
+        }
+        return write(item, expected: expected)
+    }
+
+    private func write(_ item: NSPasteboardItem, expected: UInt32) -> WriteResult {
+        guard item.setData(Data(), forType: Self.generated) else { return .failed }
         guard sequence == expected else { return .changed }
         let change = pasteboard.prepareForNewContents(with: .currentHostOnly)
         guard pasteboard.writeObjects([item]) else { return .failed }

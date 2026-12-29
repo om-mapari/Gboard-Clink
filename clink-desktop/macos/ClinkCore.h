@@ -19,6 +19,12 @@ typedef struct {
     // Returns 0 on success, 1 if the clipboard changed, and -1 on failure.
     int32_t (*write_text)(uintptr_t context, const uint8_t *bytes, size_t length,
                           uint32_t expected, uint32_t *sequence);
+    // Copies a PNG and returns its length, or 0 if there is no image to sync.
+    size_t (*read_image)(uintptr_t context, uint8_t *output, size_t capacity);
+    // Returns the write_text results, or -2 if the image does not match its metadata.
+    int32_t (*write_image)(uintptr_t context, const uint8_t *bytes, size_t length,
+                           const char *mime, uint32_t width, uint32_t height,
+                           uint32_t expected, uint32_t *sequence);
 } ClinkCallbacks;
 
 // Returns 1 if paired, 0 if unpaired, and -1 if the pairing could not be read.

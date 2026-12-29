@@ -24,7 +24,7 @@ The Cargo project is in [`clink-desktop/`](../clink-desktop/). The `gboard-clink
 
 ## macOS beta
 
-The Apple Silicon beta uses a Swift AppKit menu bar app in [`clink-desktop/macos/`](../clink-desktop/macos/). [`src/macos.rs`](../clink-desktop/src/macos.rs) connects the menu and native pasteboard to the same pairing and sync code used on Windows. The beta syncs text in both directions and uses the existing Android patch.
+The Apple Silicon beta uses a Swift AppKit menu bar app in [`clink-desktop/macos/`](../clink-desktop/macos/). [`src/macos.rs`](../clink-desktop/src/macos.rs) connects the menu and native pasteboard to the same pairing and sync code used on Windows. The beta syncs text and images in both directions and uses the existing Android patch.
 
 The [macOS beta workflow](../.github/workflows/macos-beta.yml) tests the Rust core and the packaged app on an Apple Silicon runner. It uploads `Gboard-Clink-macOS-arm64.zip` as a workflow artifact. The build targets macOS 13 or later and uses an ad hoc signature for testing.
 
