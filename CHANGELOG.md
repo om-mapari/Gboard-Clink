@@ -1,3 +1,13 @@
+## [0.1.5](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.4...patches-v0.1.5) (2026-12-29)
+
+### ✨ New Features
+
+* **Gboard:** Add a **Get Gboard Clink** row for Windows and macOS downloads. Tap **Patch version** to open the GitHub repository.
+
+### ✨ 新功能
+
+* **Gboard:** 新增 **Get Gboard Clink** 項目，提供 Windows 與 macOS 版本下載。點選 **Patch version** 可開啟 GitHub 專案儲存庫。
+
 ## [0.1.4](https://github.com/om-mapari/Gboard-Clink/compare/patches-v0.1.3...patches-v0.1.4) (2026-12-27)
 
 ### 🐛 Bug Fixes

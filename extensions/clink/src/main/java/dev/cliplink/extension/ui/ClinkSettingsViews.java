@@ -222,6 +222,16 @@ public final class ClinkSettingsViews {
         return informationRow(context, palette, icon, title, description, trailing, true);
     }
 
+    public static View externalLink(Context context, ClinkPalette palette, int icon, String title,
+            String description, View.OnClickListener listener) {
+        LinearLayout row = action(context, palette, icon, title, description, null);
+        TextView indicator = trailing(context, palette, "\u2197");
+        indicator.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        row.addView(indicator);
+        row.setOnClickListener(listener);
+        return row;
+    }
+
     public static LinearLayout detail(Context context, ClinkPalette palette, int icon, String title,
             String description) {
         return informationRow(context, palette, icon, title, description, null, false);

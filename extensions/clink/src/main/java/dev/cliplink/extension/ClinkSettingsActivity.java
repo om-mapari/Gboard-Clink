@@ -44,8 +44,9 @@ public final class ClinkSettingsActivity extends Activity {
     public static final String ACTION_OPEN_SETTINGS = "dev.cliplink.action.SETTINGS";
 
     private static final String SETTINGS_TITLE = "Gboard Clink Patches";
-    private static final String PATCH_VERSION = "0.1.4"; // Keep in sync with gradle.properties.
+    private static final String PATCH_VERSION = "0.1.5"; // Keep in sync with gradle.properties.
     private static final String PROJECT_REPOSITORY = "https://github.com/om-mapari/Gboard-Clink";
+    private static final String DESKTOP_DOWNLOADS = PROJECT_REPOSITORY + "/releases/latest";
 
     private static final int REQUEST_PERMISSIONS = 70;
     private static final int REQUEST_CAMERA = 72;
@@ -124,18 +125,17 @@ public final class ClinkSettingsActivity extends Activity {
         column.addView(pairedList);
 
         column.addView(ClinkSettingsViews.section(this, palette, "About"));
-        View author = ClinkSettingsViews.action(this, palette, android.R.drawable.ic_menu_myplaces,
-                "Author", "om-mapari", null);
-        author.setOnClickListener(view -> openProjectRepository());
-        View version = ClinkSettingsViews.detail(this, palette, android.R.drawable.ic_menu_info_details,
-                "Patch Version", PATCH_VERSION);
-        column.addView(ClinkSettingsViews.preferenceGroup(this, palette, author, version));
+        View downloads = ClinkSettingsViews.externalLink(this, palette, android.R.drawable.stat_sys_download,
+                "Get Gboard Clink", "Windows and macOS downloads", view -> openWebLink(DESKTOP_DOWNLOADS));
+        View version = ClinkSettingsViews.externalLink(this, palette, android.R.drawable.ic_menu_info_details,
+                "Patch version", PATCH_VERSION, view -> openWebLink(PROJECT_REPOSITORY));
+        column.addView(ClinkSettingsViews.preferenceGroup(this, palette, downloads, version));
 
         setContentView(page.root);
     }
 
-    private void openProjectRepository() {
-        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(PROJECT_REPOSITORY))
+    private void openWebLink(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url))
                 .addCategory(Intent.CATEGORY_BROWSABLE);
         try {
             startActivity(intent);
