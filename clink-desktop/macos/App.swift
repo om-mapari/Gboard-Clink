@@ -36,7 +36,7 @@ final class ClinkApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func installMenu() {
         if let button = statusItem.button {
             button.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "Gboard Clink")
-            if button.image == nil { button.title = "Clink" }
+            if button.image == nil { button.title = "Gboard Clink" }
         }
         menu.autoenablesItems = false
         status.isEnabled = false
@@ -49,7 +49,7 @@ final class ClinkApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         pair.target = self
         menu.addItem(pair)
         menu.addItem(.separator())
-        let quit = NSMenuItem(title: "Quit Clink", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quit = NSMenuItem(title: "Quit Gboard Clink", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         quit.target = NSApp
         menu.addItem(quit)
         statusItem.menu = menu
@@ -113,7 +113,7 @@ final class ClinkApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         case UInt32(CLINK_EVENT_QR):
             guard let qr = pairingImage(link: text) else {
                 operation?.cancel()
-                showError("Clink couldn’t display the pairing code.")
+                showError("Gboard Clink couldn’t display the pairing code.")
                 return
             }
             setStatus("Waiting for pairing")
@@ -167,7 +167,7 @@ final class ClinkApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.title = "Pair a Phone"
         window.isReleasedWhenClosed = false
         window.delegate = self
-        let instructions = NSTextField(labelWithString: "Scan from Gboard Clink on your phone.")
+        let instructions = NSTextField(labelWithString: "Scan from Gboard Clink Patches on your phone.")
         let expiry = NSTextField(labelWithString: "This code expires in two minutes.")
         let image = NSImageView(image: qr)
         let background = NSView()

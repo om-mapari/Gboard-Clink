@@ -124,12 +124,12 @@ fn main() {
            BEGIN\n\
              BLOCK \"040904B0\"\n\
              BEGIN\n\
-               VALUE \"CompanyName\", \"Clink\"\n\
-               VALUE \"FileDescription\", \"Clink\"\n\
+               VALUE \"CompanyName\", \"Gboard Clink\"\n\
+               VALUE \"FileDescription\", \"Gboard Clink\"\n\
                VALUE \"FileVersion\", \"0.1.0.0\"\n\
-               VALUE \"InternalName\", \"clink-gui\"\n\
-               VALUE \"OriginalFilename\", \"clink-gui.exe\"\n\
-               VALUE \"ProductName\", \"Clink\"\n\
+               VALUE \"InternalName\", \"gboard-clink\"\n\
+               VALUE \"OriginalFilename\", \"gboard-clink.exe\"\n\
+               VALUE \"ProductName\", \"Gboard Clink\"\n\
                VALUE \"ProductVersion\", \"0.1.0.0\"\n\
              END\n\
            END\n\
@@ -167,6 +167,6 @@ fn main() {
             .status()
             .expect("failed to run windres");
         assert!(status.success(), "windres failed with {status}");
-        println!("cargo:rustc-link-arg-bin=clink-gui={}", res_path.display());
+        println!("cargo:rustc-link-arg-bin=gboard-clink={}", res_path.display());
     }
 }

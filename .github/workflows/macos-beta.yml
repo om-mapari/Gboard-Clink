@@ -33,8 +33,11 @@ jobs:
           ditto -x -k target/macos-beta/Gboard-Clink-macOS-arm64.zip "$scratch"
           app="$scratch/Gboard Clink.app"
           codesign --verify --strict "$app"
-          test "$(lipo -archs "$app/Contents/MacOS/Gboard Clink")" = arm64
-          "$app/Contents/MacOS/Gboard Clink" --self-test
+          executable_name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist")
+          test "$executable_name" = gboard-clink
+          executable="$app/Contents/MacOS/$executable_name"
+          test "$(lipo -archs "$executable")" = arm64
+          "$executable" --self-test
       - uses: actions/upload-artifact@v7
         with:
           name: Gboard-Clink-macOS-arm64

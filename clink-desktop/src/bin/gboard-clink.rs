@@ -12,8 +12,8 @@ fn main() -> std::process::ExitCode {
     unsafe {
         MessageBoxW(
             None,
-            w!("Clink could not open."),
-            w!("Clink"),
+            w!("Gboard Clink could not open."),
+            w!("Gboard Clink"),
             MB_OK | MB_ICONERROR,
         );
     }
@@ -22,12 +22,12 @@ fn main() -> std::process::ExitCode {
 
 #[cfg(target_os = "macos")]
 fn main() -> std::process::ExitCode {
-    eprintln!("Open Gboard Clink.app to use Clink on macOS.");
+    eprintln!("Open Gboard Clink.app on macOS.");
     std::process::ExitCode::FAILURE
 }
 
 #[cfg(not(any(windows, target_os = "macos")))]
 fn main() -> std::process::ExitCode {
-    eprintln!("This Clink window is available on Windows.");
+    eprintln!("Run gboard-clink.exe to open Gboard Clink on Windows.");
     std::process::ExitCode::FAILURE
 }

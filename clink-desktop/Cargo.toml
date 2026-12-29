@@ -16,8 +16,8 @@ name = "clink-desktop"
 path = "src/bin/clink-desktop.rs"
 
 [[bin]]
-name = "clink-gui"
-path = "src/bin/clink-gui.rs"
+name = "gboard-clink"
+path = "src/bin/gboard-clink.rs"
 
 [dependencies]
 base64 = "0.22"

@@ -13,7 +13,8 @@ output="$target/macos-beta"
 app="$output/Gboard Clink.app"
 resources="$app/Contents/Resources"
 iconset="$output/Clink.iconset"
-executable="$app/Contents/MacOS/Gboard Clink"
+executable_name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' macos/Info.plist)
+executable="$app/Contents/MacOS/$executable_name"
 
 cargo rustc --locked --release --lib --crate-type staticlib --target-dir "$target"
 mkdir -p "$resources" "$app/Contents/MacOS" "$iconset"
@@ -56,6 +57,7 @@ for key in CFBundleShortVersionString CFBundleVersion; do
     /usr/libexec/PlistBuddy -c "Set :$key $version" "$app/Contents/Info.plist"
 done
 plutil -lint "$app/Contents/Info.plist"
+rm -f -- "$app/Contents/MacOS/Gboard Clink"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
 ditto -c -k --keepParent "$app" "$output/Gboard-Clink-macOS-arm64.zip"

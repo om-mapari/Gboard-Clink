@@ -76,7 +76,7 @@ jobs:
           set -euo pipefail
           toolchain=+stable-x86_64-pc-windows-gnu
           cargo "$toolchain" test --locked --all-targets
-          cargo "$toolchain" build --locked --release --bin clink-gui
+          cargo "$toolchain" build --locked --release --bin gboard-clink
       - name: Stage Windows executable
         shell: pwsh
         run: |
@@ -86,7 +86,7 @@ jobs:
           if ($env:RELEASE_TAG -and $env:RELEASE_TAG -ne "v$version") {
               throw 'The tag must match the version in clink-desktop/Cargo.toml.'
           }
-          Copy-Item -LiteralPath 'target/release/clink-gui.exe' -Destination 'Gboard-Clink-Windows-x64.exe'
+          Copy-Item -LiteralPath 'target/release/gboard-clink.exe' -Destination 'Gboard-Clink-Windows-x64.exe'
       - uses: actions/upload-artifact@v7
         with:
           name: windows-x64

@@ -5,7 +5,7 @@
     <key>CFBundleDevelopmentRegion</key>
     <string>en</string>
     <key>CFBundleExecutable</key>
-    <string>Gboard Clink</string>
+    <string>gboard-clink</string>
     <key>CFBundleIconFile</key>
     <string>Clink</string>
     <key>CFBundleIdentifier</key>
@@ -29,6 +29,6 @@
         <string>_clink._tcp</string>
     </array>
     <key>NSLocalNetworkUsageDescription</key>
-    <string>Clink finds your paired Android phone on your local network to sync copied text.</string>
+    <string>Gboard Clink finds your paired Android phone on your local network to sync copied text.</string>
 </dict>
 </plist>

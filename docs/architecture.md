@@ -1,6 +1,6 @@
 # Gboard Clink architecture
 
-Gboard Clink has two components. The phone runs the Android extension inside the patched Gboard process. The Windows tray app discovers the phone, pairs with it, and syncs the clipboard over the local network.
+The phone runs the Android extension inside the patched Gboard process. Gboard Clink on Windows discovers the phone, pairs with it, and syncs the clipboard over the local network.
 
 ## Android patch and runtime
 
@@ -11,9 +11,9 @@ Gboard Clink has two components. The phone runs the Android extension inside the
 
 The Android runtime separates platform code in `android/`, pairing and transport in `core/`, text and image handling in `sync/`, and reusable settings widgets in `ui/`. `ClinkSettingsActivity.java` ties these parts together in the Gboard settings screen.
 
-## Windows companion
+## Gboard Clink on Windows
 
-The Cargo project is in [`clink-desktop/`](../clink-desktop/). Its main entry point is `src/bin/clink-gui.rs`. The console entry point is `src/bin/clink-desktop.rs`.
+The Cargo project is in [`clink-desktop/`](../clink-desktop/). The `gboard-clink` target starts from `src/bin/gboard-clink.rs`. The console entry point is `src/bin/clink-desktop.rs`.
 
 | Area | Main source files |
 | --- | --- |
