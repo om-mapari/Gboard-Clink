@@ -2,25 +2,31 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
-    echo 'Build the macOS beta on an Apple Silicon Mac.' >&2
+if [[ "$(uname -s)" != Darwin ]]; then
+    echo 'Build Gboard Clink on macOS.' >&2
     exit 1
 fi
+architecture="${1:-arm64}"
+case "$architecture" in
+    arm64) rust_target=aarch64-apple-darwin ;;
+    x86_64) rust_target=x86_64-apple-darwin ;;
+    *) echo "Unknown macOS architecture: $architecture" >&2; exit 1 ;;
+esac
 
 export MACOSX_DEPLOYMENT_TARGET=13.0
 target="$PWD/target"
-output="$target/macos-beta"
+output="$target/macos-beta/$architecture"
 app="$output/Gboard Clink.app"
 resources="$app/Contents/Resources"
 iconset="$output/Clink.iconset"
 executable_name=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' macos/Info.plist)
 executable="$app/Contents/MacOS/$executable_name"
 
-cargo rustc --locked --release --lib --crate-type staticlib --target-dir "$target"
+cargo rustc --locked --release --lib --crate-type staticlib --target-dir "$target" --target "$rust_target"
 mkdir -p "$resources" "$app/Contents/MacOS" "$iconset"
-xcrun swiftc -swift-version 5 -O -target arm64-apple-macosx13.0 \
+xcrun swiftc -swift-version 5 -O -target "$architecture-apple-macosx13.0" \
     -import-objc-header macos/ClinkCore.h \
-    macos/*.swift "$target/release/libclink_desktop.a" \
+    macos/*.swift "$target/$rust_target/release/libclink_desktop.a" \
     -framework Security -framework CoreFoundation -o "$executable"
 
 for size in 16 32 128 256 512; do
@@ -30,7 +36,7 @@ for size in 16 32 128 256 512; do
 done
 iconutil --convert icns --output "$resources/Clink.icns" "$iconset"
 cp LICENSE "$resources/LICENSE"
-cargo metadata --locked --filter-platform aarch64-apple-darwin --format-version 1 \
+cargo metadata --locked --filter-platform "$rust_target" --format-version 1 \
     | python3 -c '
 import json
 from pathlib import Path
@@ -60,4 +66,4 @@ plutil -lint "$app/Contents/Info.plist"
 rm -f -- "$app/Contents/MacOS/Gboard Clink"
 codesign --force --sign - "$app"
 codesign --verify --strict "$app"
-ditto -c -k --keepParent "$app" "$output/Gboard-Clink-macOS-arm64.zip"
+ditto -c -k --keepParent "$app" "$output/Gboard-Clink-macOS-$architecture.zip"
