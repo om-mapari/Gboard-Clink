@@ -12,8 +12,8 @@ fn main() -> std::process::ExitCode {
     unsafe {
         MessageBoxW(
             None,
-            w!("Clink could not open."),
-            w!("Clink"),
+            w!("Gboard Clink could not open."),
+            w!("Gboard Clink"),
             MB_OK | MB_ICONERROR,
         );
     }
@@ -22,6 +22,6 @@ fn main() -> std::process::ExitCode {
 
 #[cfg(not(windows))]
 fn main() -> std::process::ExitCode {
-    eprintln!("This Clink window is available on Windows.");
+    eprintln!("Run gboard-clink.exe to open Gboard Clink on Windows.");
     std::process::ExitCode::FAILURE
 }

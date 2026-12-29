@@ -185,25 +185,25 @@ mod tests {
 
     #[test]
     fn quote_startup_command_strips_extended_prefix_and_quotes() {
-        let path = std::path::Path::new(r"\\?\C:\Program Files\Clink\clink-gui.exe");
+        let path = std::path::Path::new(r"\\?\C:\Program Files\Gboard Clink\gboard-clink.exe");
         assert_eq!(
             quote_startup_command(path),
-            r#""C:\Program Files\Clink\clink-gui.exe""#
+            r#""C:\Program Files\Gboard Clink\gboard-clink.exe""#
         );
     }
 
     #[test]
     fn parse_startup_exe_path_handles_quoted_and_unquoted_paths() {
         assert_eq!(
-            parse_startup_exe_path(r#""C:\Program Files\Clink\clink-gui.exe""#),
+            parse_startup_exe_path(r#""C:\Program Files\Gboard Clink\gboard-clink.exe""#),
             Some(std::path::PathBuf::from(
-                r"C:\Program Files\Clink\clink-gui.exe"
+                r"C:\Program Files\Gboard Clink\gboard-clink.exe"
             ))
         );
         assert_eq!(
-            parse_startup_exe_path(r"C:\Program Files\Clink\clink-gui.exe"),
+            parse_startup_exe_path(r"C:\Program Files\Gboard Clink\gboard-clink.exe"),
             Some(std::path::PathBuf::from(
-                r"C:\Program Files\Clink\clink-gui.exe"
+                r"C:\Program Files\Gboard Clink\gboard-clink.exe"
             ))
         );
         assert_eq!(parse_startup_exe_path("   "), None);

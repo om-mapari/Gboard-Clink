@@ -406,7 +406,7 @@ public final class ClinkSettingsActivity extends Activity {
             statusCard.update(
                     title,
                     state.advertised
-                            ? "Open Clink on your computer on the same network."
+                            ? "Open Gboard Clink on your computer on the same network."
                             : "Check that this phone and your computer are on the same network.",
                     ClinkPalette.StatusTone.NEUTRAL,
                     removeLabel,

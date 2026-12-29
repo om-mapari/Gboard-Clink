@@ -5,7 +5,7 @@
 <h1 align="center">Gboard Clink</h1>
 
 <p align="center">
-  Sync clipboard text and screenshots between Gboard on Android and your Windows PC over your local network. Fast, private, and no cloud servers required.
+  Sync your clipboard between Gboard on Android and Gboard Clink on Windows or macOS over your local network.
 </p>
 
 <p align="center">
@@ -13,13 +13,15 @@
   &nbsp;·&nbsp;
   <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.exe">Download for Windows</a></strong>
   &nbsp;·&nbsp;
+  <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-macOS-arm64.zip">Download for macOS</a></strong>
+  &nbsp;·&nbsp;
   <strong><a href="https://github.com/om-mapari/Gboard-Clink/releases">Releases</a></strong>
 </p>
 
 ## Features
 
-- **Two-way clipboard sync:** Copy text on your phone or PC and paste it on the other in seconds.
-- **Screenshot & image sync:** Automatically syncs copied images and recent Gboard screenshots.
+- **Two-way clipboard sync** lets you copy text on your phone or computer and paste it on the other.
+- **Screenshot and image sync on Windows** transfers copied images and recent Gboard screenshots.
 - **Easy QR pairing:** Link your phone and PC in one scan, with optional pairing link fallback.
 - **Local & private:** Everything stays on your Wi-Fi or local network over an encrypted connection.
 - **Auto-reconnect & catch-up:** Syncs the latest copied item automatically when your phone rejoins the network.
@@ -38,8 +40,8 @@ Gboard Clink syncs directly between your phone and PC over your local Wi-Fi or L
 flowchart TB
     subgraph Local["Your Local Network Only (No Cloud)"]
         direction LR
-        Phone["Android (Gboard Clink)"]
-        PC["Windows (Gboard-Clink-Windows-x64.exe)"]
+        Phone["Gboard with the Clink patch"]
+        PC["Gboard Clink on Windows"]
 
         Phone -- "1. mDNS discovery (_clink._tcp.local.)" --> PC
         PC -- "2. QR pairing + HMAC-SHA256 proof" --> Phone
@@ -54,18 +56,26 @@ flowchart TB
 
 ## Installation
 
-### 1. Android (Gboard)
+### Patch Gboard on Android
+
 1. Install **Morphe Manager** on your phone.
 2. Tap **[Add to Morphe](https://morphe.software/add-source?github=om-mapari/Gboard-Clink)** to add this patch repository.
-3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable **Clink Clipboard Sync**, and install the patched app.
+3. Select **Gboard** (`18.8.3.1022711984-release-arm64-v8a`), enable the **Clink Clipboard Sync** patch, and install the patched app.
 
-### 2. Windows
+### Run Gboard Clink on Windows
+
 1. Download **[Gboard-Clink-Windows-x64.exe](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-Windows-x64.exe)** from the [latest release](https://github.com/om-mapari/Gboard-Clink/releases).
 2. Run it directly (it lives in your Windows system tray; click **More info -> Run anyway** if SmartScreen prompts).
 
-### 3. Pair your devices
-1. Make sure your phone and PC are on the **same network**.
-2. Click or right-click the **Clink** tray icon on Windows and select **Pair phone**.
+### Install Gboard Clink on macOS
+
+1. Download **[Gboard-Clink-macOS-arm64.zip](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-macOS-arm64.zip)** on an Apple Silicon Mac running macOS 13 or later.
+2. Extract the ZIP and open **Gboard Clink**. The macOS beta syncs text from the menu bar.
+
+### Pair your devices
+
+1. Make sure your phone and computer are on the **same network**.
+2. Select **Pair phone** from the **Gboard Clink** icon in the Windows tray or macOS menu bar.
 3. On your phone, open **Gboard Settings → Gboard Clink Patches**, turn on **Use Clink**, and tap **Scan QR code**.
 4. Confirm pairing on your phone. Clipboard sync starts automatically.
 
@@ -74,4 +84,4 @@ flowchart TB
 Looking to build from source or inspect the project structure? See the [Architecture & Development Guide](docs/architecture.md).
 
 - Android patches and extension: [GPL-3.0](LICENSE)
-- Windows companion: [MIT](clink-desktop/LICENSE)
+- Gboard Clink on Windows and macOS: [MIT](clink-desktop/LICENSE)

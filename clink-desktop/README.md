@@ -1,8 +1,8 @@
-# Clink for Windows
+# Gboard Clink for Windows
 
-Build the Windows tray app and CLI from this folder with `cargo build --release --locked --bins`.
+Build Gboard Clink and the CLI from this folder with `cargo build --release --locked --bins`.
 
-Open `clink-gui.exe` and select its notification-area icon. Choose **Pair phone** to show the QR code. Sync starts after you confirm pairing on the phone, and the menu shows **Connected to** followed by the phone's name. Use **Pause sync** to stop clipboard watching, **Start sync** to resume, or **Quit** to close the app. Use **Run on startup** to start Clink when you sign in to Windows.
+Open `target/release/gboard-clink.exe` and select its notification-area icon. Choose **Pair phone** to show the QR code. Sync starts after you confirm pairing on the phone, and the menu shows **Connected to** followed by the phone's name. Use **Pause sync** to stop clipboard watching, **Start sync** to resume, or **Quit** to close the app. Use **Run on startup** to open Gboard Clink when you sign in to Windows.
 
 **Sync Screenshots** controls image sync for the paired devices. Change it from the tray while connected or from **Gboard Clink Patches** in Gboard settings. A phone running an older patch keeps its current image behavior until you update it.
 

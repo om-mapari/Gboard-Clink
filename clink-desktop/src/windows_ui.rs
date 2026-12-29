@@ -51,7 +51,7 @@ use icon::create_hicon;
 use model::{IconState, MenuModel, SyncPhase, UiState};
 use startup::{is_run_on_startup_enabled, set_run_on_startup};
 
-const TITLE: PCWSTR = w!("Clink");
+const TITLE: PCWSTR = w!("Gboard Clink");
 const QR_FRAME: WINDOW_STYLE = WINDOW_STYLE(WS_CAPTION.0 | WS_SYSMENU.0 | WS_MINIMIZEBOX.0);
 const EX_STYLE: WINDOW_EX_STYLE = WINDOW_EX_STYLE(0);
 
@@ -853,13 +853,15 @@ impl App {
 
 fn error_message(error: &Error) -> String {
     match error {
-        Error::Busy => "Clink is active in another window or console.".into(),
+        Error::Busy => "Gboard Clink is active in another window or console.".into(),
         Error::NotPaired => "No phone is paired. Select Pair phone to connect a phone.".into(),
-        Error::QrExpired => "The pairing code expired. Open Clink in the tray to try again.".into(),
+        Error::QrExpired => {
+            "The pairing code expired. Open Gboard Clink in the tray to try again.".into()
+        }
         Error::PairingRejected(code) => format!("The phone rejected pairing ({code})."),
         Error::ProofMismatch => "Pairing verification failed. Check the pairing code and try again.".into(),
         Error::Discovery(_) => "Could not find a phone on the local network.".into(),
-        _ => "Clink stopped. Check your phone and try again.".into(),
+        _ => "Gboard Clink stopped. Check your phone and try again.".into(),
     }
 }
 
