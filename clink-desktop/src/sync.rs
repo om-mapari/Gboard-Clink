@@ -1,4 +1,4 @@
-//! Foreground clipboard sync for Windows and a paired phone.
+//! Clipboard sync between the desktop clipboard and a paired phone.
 
 use std::io;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -8,14 +8,16 @@ use tokio::io::{AsyncRead, AsyncWrite};
 use tokio::sync::mpsc;
 use tokio::time::{self, Instant, MissedTickBehavior};
 
-use crate::client::resolve_and_connect_with_settings;
+use crate::client::resolve_connection;
 use crate::discovery::MdnsDiscovery;
 use crate::identity::{default_identity_dir, Identity};
 use crate::image_sync::{ImageData, ImageError, ImageReceive, ImageSend, ReceivedImage};
 use crate::proto::{read_frame, write_frame, Message, MAX_FRAME};
 use crate::store::Store;
 use crate::text_sync::{IncomingText, TextSync};
-use crate::{windows_clipboard, Error, Result};
+#[cfg(windows)]
+use crate::windows_clipboard;
+use crate::{Error, Result};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(200);
 const PING_INTERVAL: Duration = Duration::from_secs(30);
@@ -32,6 +34,7 @@ pub(crate) enum Status {
 }
 
 /// Sync newly copied text and images until interrupted or the phone revokes its pairing.
+#[cfg(windows)]
 pub async fn run(name: &str) -> Result<()> {
     let (_sender, controls) = mpsc::channel(1);
     run_with_controls(name, controls, |status| match status {
@@ -44,8 +47,18 @@ pub async fn run(name: &str) -> Result<()> {
     .await
 }
 
+#[cfg(windows)]
 pub(crate) async fn run_with_controls(
     name: &str,
+    controls: mpsc::Receiver<bool>,
+    report: impl FnMut(Status) + Send,
+) -> Result<()> {
+    run_with_clipboard(name, WindowsClipboard, controls, report).await
+}
+
+pub(crate) async fn run_with_clipboard(
+    name: &str,
+    mut clipboard: impl Clipboard,
     mut controls: mpsc::Receiver<bool>,
     mut report: impl FnMut(Status) + Send,
 ) -> Result<()> {
@@ -56,16 +69,18 @@ pub(crate) async fn run_with_controls(
     }
     let identity = Identity::load_or_create(&default_identity_dir()?)?;
     let mut text = TextSync::default();
-    let mut sequence = WindowsClipboard.sequence();
+    let mut sequence = clipboard.sequence();
+    let images_supported = clipboard.supports_images();
     let mut delay = Duration::from_secs(1);
     report(Status::Waiting);
     loop {
-        if let Ok(session) = resolve_and_connect_with_settings(
+        if let Ok(session) = resolve_connection(
             &MdnsDiscovery,
             &store,
             &identity,
             name,
             Duration::from_secs(4),
+            images_supported,
         )
         .await
         {
@@ -76,7 +91,7 @@ pub(crate) async fn run_with_controls(
             report(Status::Images(None));
             if let Ok(()) = sync_session(
                 session.into_stream(),
-                &mut WindowsClipboard,
+                &mut clipboard,
                 &mut text,
                 SessionOptions {
                     device_id: identity.device_id(),
@@ -119,7 +134,11 @@ pub fn lock_operation() -> Result<std::fs::File> {
         Err(TryLockError::Error(error)) => Err(error.into()),
     }
 }
-trait Clipboard {
+pub(crate) trait Clipboard {
+    fn supports_images(&self) -> bool {
+        true
+    }
+
     fn sequence(&self) -> u32;
     fn read_text(&mut self) -> io::Result<Option<String>>;
     fn read_image(&mut self) -> io::Result<Option<Vec<u8>>>;
@@ -127,8 +146,10 @@ trait Clipboard {
     fn write_image(&mut self, image: &ImageData, expected: u32) -> io::Result<u32>;
 }
 
+#[cfg(windows)]
 struct WindowsClipboard;
 
+#[cfg(windows)]
 impl Clipboard for WindowsClipboard {
     fn sequence(&self) -> u32 {
         windows_clipboard::get_sequence()
@@ -266,7 +287,7 @@ async fn sync_session(
     let (pending, writes) = mpsc::channel(2);
     // An older phone does not advertise a shared setting. Preserve its existing
     // image behavior. A capable phone confirms its preference after HELLO.
-    let images_enabled = AtomicBool::new(!options.supports_settings);
+    let images_enabled = AtomicBool::new(clipboard.supports_images() && !options.supports_settings);
     tokio::select! {
         result = receive_loop(reader, priority_tx, pending, clipboard, text_state, options, &images_enabled) => result,
         result = send_loop(writer, priority_rx, writes, &images_enabled) => result.and(Err(Error::Closed)),
@@ -437,7 +458,7 @@ async fn receive_loop(
             }
             Message::ImageSyncState { enabled } if supports_settings => {
                 setting_confirmed = true;
-                images_enabled.store(enabled, Ordering::Relaxed);
+                images_enabled.store(enabled && clipboard.supports_images(), Ordering::Relaxed);
                 if !enabled {
                     if let Some((_, _, _, permitted)) = receiving_image.as_mut() {
                         *permitted = false;

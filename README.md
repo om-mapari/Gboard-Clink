@@ -21,7 +21,7 @@
 ## Features
 
 - **Two-way clipboard sync** lets you copy text on your phone or computer and paste it on the other.
-- **Screenshot and image sync on Windows** transfers copied images and recent Gboard screenshots.
+- **Screenshot and image sync** transfers copied images and recent Gboard screenshots on Windows and macOS.
 - **Easy QR pairing:** Link your phone and PC in one scan, with optional pairing link fallback.
 - **Local & private:** Everything stays on your Wi-Fi or local network over an encrypted connection.
 - **Auto-reconnect & catch-up:** Syncs the latest copied item automatically when your phone rejoins the network.
@@ -70,7 +70,7 @@ flowchart TB
 ### Install Gboard Clink on macOS
 
 1. Download **[Gboard-Clink-macOS-arm64.zip](https://github.com/om-mapari/Gboard-Clink/releases/latest/download/Gboard-Clink-macOS-arm64.zip)** on an Apple Silicon Mac running macOS 13 or later.
-2. Extract the ZIP and open **Gboard Clink**. The macOS beta syncs text from the menu bar.
+2. Extract the ZIP and open **Gboard Clink**. Use the menu bar icon to pair your phone and sync text and images.
 
 ### Pair your devices
 

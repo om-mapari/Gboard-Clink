@@ -109,11 +109,20 @@ fn main() {
     fs::write(&ico_path, build_ico(&[16, 24, 32, 48, 64, 128]))
         .expect("failed to write clink.ico");
 
+    let version = concat!(
+        env!("CARGO_PKG_VERSION_MAJOR"),
+        ".",
+        env!("CARGO_PKG_VERSION_MINOR"),
+        ".",
+        env!("CARGO_PKG_VERSION_PATCH"),
+        ".0"
+    );
+    let resource_version = version.replace('.', ",");
     let rc = format!(
         "1 ICON \"{}\"\n\
          1 VERSIONINFO\n\
-         FILEVERSION 0,1,0,0\n\
-         PRODUCTVERSION 0,1,0,0\n\
+         FILEVERSION {resource_version}\n\
+         PRODUCTVERSION {resource_version}\n\
          FILEFLAGSMASK 0x3fL\n\
          FILEFLAGS 0x0L\n\
          FILEOS 0x40004L\n\
@@ -126,11 +135,11 @@ fn main() {
              BEGIN\n\
                VALUE \"CompanyName\", \"Gboard Clink\"\n\
                VALUE \"FileDescription\", \"Gboard Clink\"\n\
-               VALUE \"FileVersion\", \"0.1.0.0\"\n\
+               VALUE \"FileVersion\", \"{version}\"\n\
                VALUE \"InternalName\", \"gboard-clink\"\n\
                VALUE \"OriginalFilename\", \"gboard-clink.exe\"\n\
                VALUE \"ProductName\", \"Gboard Clink\"\n\
-               VALUE \"ProductVersion\", \"0.1.0.0\"\n\
+               VALUE \"ProductVersion\", \"{version}\"\n\
              END\n\
            END\n\
            BLOCK \"VarFileInfo\"\n\
