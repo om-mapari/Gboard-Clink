@@ -26,6 +26,12 @@
 - **Local & private:** Everything stays on your Wi-Fi or local network over an encrypted connection.
 - **Auto-reconnect & catch-up:** Syncs the latest copied item automatically when your phone rejoins the network.
 
+## Demo
+
+See clipboard sync from Android to Windows (2:19).
+
+https://github.com/user-attachments/assets/1c438d39-9958-4488-ad91-bda24a5b939d
+
 ## Screenshots
 
 <p align="center">
